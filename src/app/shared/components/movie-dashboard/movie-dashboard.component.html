@@ -1,0 +1,23 @@
+
+<div class="container mt-4 py-4">
+    <h1 class="text-warning bg-info text-center">Movie CRUD</h1>
+    <div class="row">
+        <div class="col-md-12">
+            <app-movie-form
+            (addmovie)="onaddmovie($event)"
+            [oneditmovie]="editmovie"
+            (updatemovie)="onUpdatemovie($event)"
+            ></app-movie-form>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-4 mb-3" *ngFor="let movie of moviesarr">
+            <app-movie-cards [movie]="movie"
+            (removemovie)="onRemovemovie($event)"
+            (editmovie)="onEditmovie($event)"
+            ></app-movie-cards>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,37 @@
+<div class="card p-3">
+    <form #movieform="ngForm">
+        <div class="form-group">
+            <label for="backdrop_path">backdrop_path</label>
+            <input type="text" class="form-control" ngModel #backdrop_path="ngModel" name="backdrop_path">
+        </div>
+
+        <div class="form-group">
+            <label for="original_title">original_title</label>
+            <input type="text" class="form-control" ngModel #original_title="ngModel" name="original_title">
+        </div>
+
+        <div class="form-group">
+            <label for="overview">overview</label>
+            <input type="text" class="form-control" ngModel #overview="ngModel" name="overview">
+        </div>
+
+        <div class="form-group">
+            <label for="poster_path">poster_path</label>
+            <input type="text" class="form-control" ngModel #poster_path="ngModel" name="poster_path">
+        </div>
+
+        <div class="form-group">
+            <label for="title">title</label>
+            <input type="text" class="form-control" ngModel #title="ngModel" name="title">
+        </div>
+
+        <div class="form-group">
+            <label for="vote_average">vote_average</label>
+            <input type="text" class="form-control" ngModel #vote_average="ngModel" name="vote_average">
+        </div>
+
+        <button *ngIf="!isineditmode" mat-raised-button color="primary" class="btn-block" (click)="onSubmit()">Add Movie</button>
+        <button *ngIf="isineditmode" mat-raised-button color="primary" class="btn-block" (click)="onUpdate()">Update Movie</button>
+
+    </form>
+</div>

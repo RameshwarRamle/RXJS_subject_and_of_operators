@@ -1,0 +1,11 @@
+
+<div class="card p-3">
+    <ul class="list-group" *ngFor="let todo of todoarr">
+        <li class="list-group-item mb-2 d-flex justify-content-between"  >{{todo.todoitem}}
+            <span>
+                <button mat-raised-button color="primary" class="mr-2" (click)="onEdit(todo)">Edit</button>
+                <button mat-raised-button color="warn" (click)="onRemove(todo.todoid)">Remove</button>
+            </span>
+        </li>
+    </ul>
+</div>

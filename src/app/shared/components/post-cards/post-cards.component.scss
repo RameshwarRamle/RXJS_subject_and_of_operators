@@ -1,0 +1,10 @@
+
+.card{
+    height:100%;
+}
+
+.card-header h1{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space: nowrap;
+}

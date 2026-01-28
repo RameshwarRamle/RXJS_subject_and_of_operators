@@ -1,0 +1,201 @@
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 offset-2">
+            <div class="card p-3">
+                <form [formGroup]="SignupForm" (ngSubmit)="onsubmit()">
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label for="username">Username<sup>*</sup></label>
+                        <input type="text" class="form-control" formControlName="username">
+
+                        <strong class="text-danger" *ngIf="username.touched  && username.hasError('required')">
+                            Usename is required Field!!!
+                        </strong>
+
+
+                        <ng-container *ngIf="username.dirty">
+                            <strong class="text-danger" *ngIf="username.hasError('minlength')">
+                                Usename should be atleast length of 8!!!
+                            </strong>
+
+                            <strong class="text-danger" *ngIf="username.hasError('pattern')">
+                                Username should be only characters
+                            </strong>
+
+                            <strong class="text-danger" *ngIf="username.hasError('nospacebar')">
+                                Space is Not Allowed!!!
+                            </strong>
+                        </ng-container>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email <sup>*</sup></label>
+                        <input type="text" class="form-control" formControlName="email">
+
+                        <strong class="text-danger"
+                            *ngIf="formControls['email'].touched && formControls['email'].hasError('required')">
+                            Email is required Field!!!
+                        </strong>
+
+                        <strong class="text-danger"
+                            *ngIf="formControls['email'].dirty && formControls['email'].hasError('pattern')">
+                            invalid email pattern
+                        </strong>
+                    </div>
+
+
+                    <!-- EMPID -->
+                    <div class="form-group">
+                        <label for="empId">EmpId <sup>*</sup></label>
+                        <input type="text" class="form-control" formControlName="empId">
+
+                        <strong class="text-danger"
+                            *ngIf="formControls['empId'].touched && formControls['empId'].hasError('required')">
+                            Employee Id is required field
+                        </strong>
+
+                        <strong class="text-danger"
+                            *ngIf="formControls['empId'].dirty && formControls['empId'].hasError('invalidempid')">
+                            {{formControls['empId'].errors?.['invalidempid']}}
+                        </strong>
+                    </div>
+
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <label class="mr-2" [for]="gender" *ngFor="let gender of genderarr; let i = index">
+                            <input type="radio" formControlName="gender" [id]="gender" [value]="gender">{{gender}}
+                        </label>
+                    </div>
+
+
+                    <!-- Skills -->
+                    <h3>Skills</h3>
+                    <div formArrayName="skills">
+                        <div class="row" *ngFor="let skill of skillsarr.controls; let i = index">
+                            <div class="col-md-10">
+                                <input type="text" class="form-control mb-3" [formControlName]="i">
+                            </div>
+
+                            <div class="col-md-2">
+                                <button mat-raised-button color="warn" (click)="onRemove(i)">Remove</button>
+                            </div>
+
+                        </div>
+
+                        <button mat-raised-button color="primary" type="button" class="my-2"
+                            *ngIf="skillsarr.length < 5; else skillsLimitExid" [disabled]="skillsarr.invalid"
+                            (click)="onaddskill()">Add Skill</button>
+
+
+                        <ng-template #skillsLimitExid>
+                            <p class="alert alert-warning">
+                                You can add 5 skills only!!!
+                            </p>
+                        </ng-template>
+                    </div>
+
+
+                    <!-- Current Address -->
+                    <div class="row my-4">
+                        <div class="col-md-6" formGroupName="currentAddress">
+                            <h3>Current Address</h3>
+
+                            <div class="form-group">
+                                <label for="country">Country</label>
+                                <input type="text" class="form-control" formControlName="country">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <input type="text" class="form-control" formControlName="state">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" class="form-control" formControlName="city">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pincode">Pincode</label>
+                                <input type="text" class="form-control" formControlName="pincode">
+                            </div>
+                        </div>
+
+
+                        <!-- Permanent Address -->
+                        <div class="col-md-6" formGroupName="permanentAddress">
+                            <h3>Permanent Address</h3>
+
+                            <div class="form-group">
+                                <label for="country">Country</label>
+                                <input type="text" class="form-control" formControlName="country">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="state">State</label>
+                                <input type="text" class="form-control" formControlName="state">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city">City</label>
+                                <input type="text" class="form-control" formControlName="city">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pincode">Pincode</label>
+                                <input type="text" class="form-control" formControlName="pincode">
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="isAddSame"
+                                    formControlName="isAddSame">
+                                <label class="form-check-label" for="isAddSame">
+                                    Current and Permanent Address Same
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="fullname">FullName</label>
+                                <input type="text" class="form-control" formControlName="fullname">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="relationship">Relationship</label>
+                                <input type="text" class="form-control" formControlName="relationship">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="citisionship">Citisionship</label>
+                                <input type="text" class="form-control" formControlName="citisionship">
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label for="relationship">Relationship</label>
+                                <input type="text" class="form-control" formControlName="relationship">
+                            </div>
+                        </div>
+                        <div class="col d-flex justify-content-center align-items-center">
+                            <button mat-raised-button color="warn">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class=" mb-3" mat-raised-button color="primary" (click)="onaddelement()">Add Elements</button>
+
+                    <button mat-raised-button color="primary" class="btn-block">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

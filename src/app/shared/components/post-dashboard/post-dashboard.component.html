@@ -1,0 +1,21 @@
+<div class="container">
+    <h1 class="bg-info text-warning text-center">Posts CRUD</h1>
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <app-post-form
+            (addpost)="onaddpost($event)"
+            [selectedpost]="toeditpost"
+            (updatepost)="onUpdatepost($event)"
+            ></app-post-form>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3" *ngFor="let post of postarr">
+            <app-post-cards [post]="post"
+            (removepost)="onRemovepost($event)"
+            (editpost)="onEditpost($event)"
+            ></app-post-cards>
+        </div>
+    </div>
+</div>

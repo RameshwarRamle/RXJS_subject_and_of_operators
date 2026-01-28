@@ -1,0 +1,12 @@
+<div class="card">
+    <div class="card-header pb-0">
+        <h1>{{post.title}}</h1>
+    </div>
+    <div class="card-body">
+        <p>{{post.body}}</p>
+    </div>
+    <div class="card-footer d-flex justify-content-between">
+        <button mat-raised-button color="primary" (click)="onEdit(post)">Edit</button>
+        <button mat-raised-button color="warn" (click)="onRemove(post.id)">Remove</button>
+    </div>
+</div>

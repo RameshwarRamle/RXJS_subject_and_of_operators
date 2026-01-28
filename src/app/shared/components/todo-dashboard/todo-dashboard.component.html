@@ -1,0 +1,21 @@
+<div class="container py-5">
+    <h1 class="bg-info text-warning text-center">TODO CRUD</h1>
+    <div class="row">
+        <div class="col-md-6">
+            <app-todo-form 
+            (addtodo)="onaddtodo($event)"
+            [onedittodo]="selectedtodo"
+            (updatetodo)="onUpdatetodo($event)"
+            ></app-todo-form>
+        </div>
+        <div class="col-md-6">
+            <app-todo-list
+            [todoarr]="todoarr"
+            (removetodo) = "onRemovetodo($event)"
+             (edittodo)="onEdittodo($event)"
+            ></app-todo-list>
+        </div>
+    </div>
+</div>
+
+

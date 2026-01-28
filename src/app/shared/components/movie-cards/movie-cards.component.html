@@ -1,0 +1,38 @@
+
+<div class="card movie-card">
+  <div class="card-header pb-0">
+    <h1>{{ movie.title || movie.original_title }}</h1>
+
+    <span
+      class="rating"
+      *ngIf="movie.vote_average"
+      [ngClass]="{
+        'bg-success': movie.vote_average >= 7,
+        'bg-warning': movie.vote_average >= 5 && movie.vote_average < 7,
+        'bg-danger': movie.vote_average < 5
+      }"
+    >
+      ⭐ {{ movie.vote_average }}
+    </span>
+  </div>
+
+  <div class="card-body image-wrapper">
+
+    <img
+      *ngIf="movie.poster_path"
+      [src]="'https://image.tmdb.org/t/p/w500' + movie.poster_path"
+      alt="movie poster"
+    />
+
+ 
+    <div class="overview">
+        <h3>{{ movie.title || movie.original_title }}</h3>
+      <p>{{ movie.overview }}</p>
+    </div>
+  </div>
+
+  <div class="card-footer d-flex justify-content-between">
+    <button mat-raised-button color="primary" (click)="onEdit(movie)">Edit</button>
+    <button mat-raised-button color="warn" (click)="onRemove(movie.id)">Delete</button>
+  </div>
+</div>
